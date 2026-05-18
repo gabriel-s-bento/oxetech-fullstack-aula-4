@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #1e293b;
+  color: #fff;
+}
+
+header button {
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+}
+
+/*sidebar escondida*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.ativo {
+  opacity: 1;
+  pointer-events: all;
+}
+
+aside {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background-color: #0f172a;
+  color: #fff;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+/*sidebar ativa*/
+aside.ativo {
+  left: 0;
+}
+
+aside nav ul {
+  list-style: none;
+}
+
+aside nav ul li {
+  margin-bottom: 16px;
+}
+
+aside nav ul li a {
+  color: #fff;
+  text-decoration: none;
+}
+
+main {
+  width: 100%;
+  padding: 16px;
+}
+
+/*Seções*/
+section {
+  margin-bottom: 24px;
+}
+
+.cards-resumo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.cards-resumo article {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/*Card gráfico*/
+section article {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 200px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.barra {
+  flex: 1;
+  background: #3b82f6;
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  height: 0; /* começa zerada */
+  transition: height 0.5s ease;
+}
+
+.barra span {
+  position: absolute;
+  bottom: -20px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+}
+
+.listas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.listas article {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.listas ul {
+  margin-top: 8px;
+  padding-left: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #1e293b;
+  color: #fff;
+}
+
+/*768px*/
+@media (min-width: 768px) {
+  .cards-resumo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .listas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/*1024px*/
+@media (min-width: 1024px) {
+  aside {
+    position: static;
+    width: 150px;
+    height: auto;
+    left: 0;
+  }
+
+  /*Esconde menu*/
+  header button {
+    display: none;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+
+  main {
+    padding: 24px;
+  }
+}

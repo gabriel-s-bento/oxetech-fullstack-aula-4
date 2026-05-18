@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard Financeiro</h1>
+
+      <!--Botão para abrir menu no mobile-->
+      <button
+        id="menu-toggle"
+        aria-label="Abrir menu"
+        aria-controls="menu-lateral"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+
+    <div class="layout">
+      <!--Sidebar/Navegação-->
+      <aside id="menu-lateral" aria-label="Menu lateral">
+        <nav>
+          <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Perfil</a></li>
+            <li><a href="#">Configurações</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="conteudo-principal">
+        <!--Seção de resumo-->
+        <section aria-labelledby="resumo-titulo">
+          <h2 id="resumo-titulo">Resumo de gastos</h2>
+
+          <div class="cards-resumo">
+            <article aria-label="Gasto no mês">
+              <h3>Mês</h3>
+              <p>R$ 6.800,00</p>
+            </article>
+
+            <article aria-label="Gasto na semana">
+              <h3>Semana</h3>
+              <p>R$ 700,00</p>
+            </article>
+
+            <article aria-label="Gasto no dia">
+              <h3>Dia</h3>
+              <p>R$ 100,00</p>
+            </article>
+          </div>
+        </section>
+
+        <!--Seção de gráfico-->
+        <section aria-labelledby="grafico-titulo">
+          <h2 id="grafico-titulo">Gastos no ano</h2>
+
+          <article aria-describedby="descricao-grafico">
+            <p id="descricao-grafico">
+              Gráfico representando os gastos ao longo do ano.
+            </p>
+
+            <!--Gráfico-->
+            <div role="img" aria-label="Gráfico de gastos anual">
+              <div class="grafico">
+                <div class="barra" data-valor="300">
+                  <span>Jan</span>
+                </div>
+                <div class="barra" data-valor="500">
+                  <span>Fev</span>
+                </div>
+                <div class="barra" data-valor="200">
+                  <span>Mar</span>
+                </div>
+                <div class="barra" data-valor="700">
+                  <span>Abr</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!--Seção listas-->
+        <section aria-labelledby="listas-titulo">
+          <h2 id="listas-titulo">Detalhamento</h2>
+
+          <div class="listas">
+            <article>
+              <h3>Gastos Fixos</h3>
+              <ul>
+                <li>Aluguel - R$ 1.600,00</li>
+                <li>Internet - R$ 190,00</li>
+              </ul>
+            </article>
+
+            <article>
+              <h3>Gastos Variáveis</h3>
+              <ul>
+                <li>Alimentação - R$ 1000,00</li>
+                <li>Lazer - R$ 700,00</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 - Dashboard Financeiro</p>
+    </footer>
+
+    <div id="overlay" class="overlay"></div>
+    <script src="menu.js"></script>
+    <script src="grafico.js"></script>
+  </body>
+</html>
